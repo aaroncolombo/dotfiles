@@ -113,16 +113,21 @@ if [[ -r "$HOME/.zshrc.local" ]]; then
   source "$HOME/.zshrc.local"
 fi
 
-# Auto-attach Apple Terminal to the tmux session "home"
+# Keep one Apple Terminal window attached to the tmux session "home".
 if [[ -z "$TMUX" && -t 1 && -d "$HOME/Code" ]] && command -v tmux >/dev/null; then
   case "$TERM_PROGRAM" in
     Apple_Terminal)
-      if tmux has-session -t home 2>/dev/null; then
+      if ! tmux list-clients -t home 2>/dev/null | grep -q .; then
+        if ! tmux has-session -t home 2>/dev/null; then
+          tmux new-session -d -s home -c "$HOME"
+          tmux split-window -v -t home -c "$HOME/Code"
+        fi
         tmux attach-session -t home
       else
-        tmux new-session -d -s home -c "$HOME"
-        tmux split-window -v -t home -c "$HOME/Code"
-        tmux attach-session -t home
+        terminal_path=$(tmux display-message -p -t home '#{pane_current_path}' 2>/dev/null)
+        if [[ -d "$terminal_path" ]]; then
+          cd "$terminal_path"
+        fi
       fi
       ;;
   esac
