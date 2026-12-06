@@ -2,7 +2,7 @@
 
 ## Set up a new Mac
 
-Install Git, Oh My Zsh, and tmux. Replace `REPO_URL` with the Git clone URL. Move any existing `~/.zshrc` and `~/.tmux.conf` to backup names before linking.
+Install Git, Oh My Zsh, and tmux. Move any existing `~/.zshrc` and `~/.tmux.conf` to backup names before linking.
 
 ```sh
 git clone 'git@github.com:aaroncolombo/dotfiles.git' ~/.dotfiles
