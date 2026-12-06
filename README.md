@@ -5,7 +5,7 @@
 Install Git, Oh My Zsh, and tmux. Replace `REPO_URL` with the Git clone URL. Move any existing `~/.zshrc` and `~/.tmux.conf` to backup names before linking.
 
 ```sh
-git clone 'REPO_URL' ~/.dotfiles
+git clone 'git@github.com:aaroncolombo/dotfiles.git' ~/.dotfiles
 ln -s ~/.dotfiles/zsh/.zshrc ~/.zshrc
 ln -s ~/.dotfiles/tmux/.tmux.conf ~/.tmux.conf
 git clone https://github.com/tmux-plugins/tpm ~/.tmux/plugins/tpm
