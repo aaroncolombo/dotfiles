@@ -30,6 +30,18 @@
 
 ## Vim
 
+### Markdown plugin
+
+* `Space mp` — open the current Markdown file as a rendered Glow preview; press `q` to return to Vim
+* `Space Space p` — start the live browser preview; repeat to toggle it off
+* `]]` / `[[` — move to the next / previous heading
+* `ge` — open the Markdown link under the cursor in Vim
+* `gx` — open the link under the cursor in a browser
+* `:Toc` — open a navigable table of contents
+* `:Toch` / `:Toct` — open the table of contents horizontally / in a new tab
+* `:InsertToc` — insert a table of contents at the cursor
+* `:TableFormat` — format the table under the cursor
+
 ### Normal mode
 
 Use this for navigation and commands.
